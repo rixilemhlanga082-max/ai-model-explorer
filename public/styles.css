@@ -65,6 +65,9 @@
 
   --avatar-bg: var(--tint);
   --avatar-edge: var(--edge);
+
+  --star-on: #f59e0b;
+  --star-off: #d9deea;
 }
 
 html[data-theme="dark"] {
@@ -133,6 +136,9 @@ html[data-theme="dark"] {
   /* Keep logo tiles light in dark mode, so every brand logo stays easy to see. */
   --avatar-bg: #eef1f8;
   --avatar-edge: #cfd5e4;
+
+  --star-on: #fbbf24;
+  --star-off: #34405e;
 }
 
 * { box-sizing: border-box; }
@@ -504,6 +510,43 @@ h1 {
 .badge.open { background: var(--badge-open-bg); color: var(--badge-open-text); }
 .badge.partial { background: var(--badge-partial-bg); color: var(--badge-partial-text); }
 .badge.closed { background: var(--badge-closed-bg); color: var(--badge-closed-text); }
+
+.rating {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin: 0;
+  color: var(--muted);
+  font-size: .8rem;
+  line-height: 1.2;
+}
+
+.stars {
+  position: relative;
+  display: inline-block;
+  color: var(--star-off);
+  font-size: .95rem;
+  line-height: 1;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.stars-on {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--pct);
+  overflow: hidden;
+  color: var(--star-on);
+  white-space: nowrap;
+}
+
+.rating strong {
+  color: var(--text);
+  font-size: .86rem;
+  font-weight: 700;
+}
 
 .desc { margin: 0; color: var(--desc); font-size: .93rem; line-height: 1.52; }
 
