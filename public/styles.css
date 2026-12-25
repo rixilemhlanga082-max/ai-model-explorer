@@ -311,13 +311,22 @@ h1 {
   flex-shrink: 0;
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--edge);
   border-radius: 13px;
-  background: var(--c);
-  color: #fff;
-  font-size: 1.1rem;
-  font-weight: 800;
+  background: var(--tint);
+}
+
+.avatar svg {
+  display: block;
+  width: 26px;
+  height: 26px;
+}
+
+.avatar.mono svg {
+  fill: var(--logo);
+  color: var(--logo);
 }
 
 .title { min-width: 0; }
