@@ -22,48 +22,56 @@ const MODELS = [
     color: "#0f9d76", icon: "openai", url: "https://chatgpt.com",
     desc: "A general assistant for writing, analysis, and problem solving.",
     tags: ["writing", "assistant", "reasoning"],
+    rating: { score: 4.6, count: "6,602", source: "G2" },
   },
   {
     name: "Claude", maker: "Anthropic", cat: "chat", open: "closed",
     color: "#cc6a45", icon: "claude", url: "https://claude.ai",
     desc: "Strong at long documents, careful analysis, and coding.",
     tags: ["writing", "long documents", "reasoning"],
+    rating: { score: 4.7, count: "3,111", source: "G2" },
   },
   {
     name: "Gemini", maker: "Google", cat: "chat", open: "closed",
     color: "#4f6ef7", icon: "gemini", url: "https://gemini.google.com",
     desc: "Google's assistant, linked to Search and Workspace.",
     tags: ["assistant", "research", "images"],
+    rating: { score: 4.4, count: "3,628", source: "G2" },
   },
   {
     name: "Grok", maker: "xAI", cat: "chat", open: "closed",
     color: "#1f2937", icon: "grok", url: "https://grok.com",
     desc: "An assistant from xAI with access to current posts on X.",
     tags: ["assistant", "real time", "social"],
+    rating: { score: 4.2, count: "66", source: "G2" },
   },
   {
     name: "DeepSeek", maker: "DeepSeek", cat: "chat", open: "open",
     color: "#4d6bfe", icon: "deepseek", url: "https://www.deepseek.com",
     desc: "Reasoning and chat models with open weights, at low cost.",
     tags: ["reasoning", "low cost", "math", "self hosted"],
+    rating: { score: 4.4, count: "19", source: "G2" },
   },
   {
     name: "Llama", maker: "Meta", cat: "chat", open: "open",
     color: "#0866ff", icon: "meta", url: "https://www.llama.com",
     desc: "Open models you can run, fine-tune, or build on yourself.",
     tags: ["chat", "self hosted", "custom"],
+    rating: { score: 4.6, count: "3.15M", source: "Google Play" },
   },
   {
     name: "Mistral", maker: "Mistral AI", cat: "chat", open: "partial",
     color: "#e8590c", icon: "mistral", url: "https://mistral.ai",
     desc: "Efficient models from Europe; many sizes are released openly.",
     tags: ["chat", "self hosted", "europe"],
+    rating: { score: 4.6, count: "36.7K", source: "Google Play" },
   },
   {
     name: "Qwen", maker: "Alibaba", cat: "chat", open: "open",
     color: "#6d4aff", icon: "qwen", url: "https://qwen.ai",
     desc: "A large family of open models in many sizes and languages.",
     tags: ["chat", "self hosted", "multilingual"],
+    rating: { score: 4.6, count: "205K", source: "Google Play" },
   },
 
   /* Images */
@@ -72,36 +80,42 @@ const MODELS = [
     color: "#334155", icon: "midjourney", url: "https://www.midjourney.com",
     desc: "Artful, high-quality images from short text prompts.",
     tags: ["art", "illustration", "prompts"],
+    rating: { score: 4.2, count: "306", source: "G2" },
   },
   {
     name: "GPT Image", maker: "OpenAI", cat: "image", open: "closed",
     color: "#e0562b", icon: "dalle", url: "https://openai.com",
     desc: "Creates and edits pictures from text, right inside ChatGPT.",
     tags: ["editing", "text in images"],
+    rating: { score: 4.1, count: "65", source: "G2" },
   },
   {
     name: "Stable Diffusion", maker: "Stability AI", cat: "image", open: "open",
     color: "#9333ea", icon: "stability", url: "https://stability.ai",
     desc: "Open image models you can run on your own computer.",
     tags: ["self hosted", "custom"],
+    rating: { score: 4.3, count: "10", source: "G2" },
   },
   {
     name: "FLUX", maker: "Black Forest Labs", cat: "image", open: "partial",
     color: "#0284c7", icon: "flux", url: "https://bfl.ai",
     desc: "Fast, realistic image models; some versions are open.",
     tags: ["fast", "realistic"],
+    rating: { score: 5.0, count: "5", source: "Product Hunt" },
   },
   {
     name: "Ideogram", maker: "Ideogram", cat: "image", open: "closed",
     color: "#e0447c", icon: "ideogram", url: "https://ideogram.ai",
     desc: "Good at images with readable text, logos, and posters.",
     tags: ["text in images", "logos", "posters"],
+    rating: { score: 4.3, count: "3", source: "G2" },
   },
   {
     name: "Adobe Firefly", maker: "Adobe", cat: "image", open: "closed",
     color: "#e02424", icon: "firefly", url: "https://firefly.adobe.com",
     desc: "Image tools built for commercial and design work.",
     tags: ["commercial", "design"],
+    rating: { score: 4.3, count: "595", source: "G2" },
   },
 
   /* Video */
@@ -110,30 +124,35 @@ const MODELS = [
     color: "#475569", icon: "sora", url: "https://sora.com",
     desc: "Makes realistic video clips from text or images.",
     tags: ["storytelling", "realistic"],
+    rating: { score: 4.0, count: "64", source: "G2" },
   },
   {
     name: "Veo", maker: "Google DeepMind", cat: "video", open: "closed",
     color: "#3b6fe0", icon: "google", url: "https://deepmind.google/models/veo/",
     desc: "Generates video with sound in Google's AI tools.",
     tags: ["sound", "realistic"],
+    rating: { score: 4.0, count: "59.8K", source: "Google Play" },
   },
   {
     name: "Runway", maker: "Runway", cat: "video", open: "closed",
     color: "#15803d", icon: "runway", url: "https://runwayml.com",
     desc: "A video studio for generating, editing, and adding effects.",
     tags: ["editing", "effects"],
+    rating: { score: 4.2, count: "178", source: "G2" },
   },
   {
     name: "Kling", maker: "Kuaishou", cat: "video", open: "closed",
     color: "#7c3aed", icon: "kling", url: "https://klingai.com",
     desc: "Produces smooth, realistic video from text and pictures.",
     tags: ["motion", "realistic"],
+    rating: { score: 4.5, count: "718K", source: "Google Play" },
   },
   {
     name: "Dream Machine", maker: "Luma AI", cat: "video", open: "closed",
     color: "#db2777", icon: "luma", url: "https://lumalabs.ai/dream-machine",
     desc: "Turns text and images into short video clips.",
     tags: ["quick clips", "image to video"],
+    rating: { score: 4.5, count: "1.8K", source: "App Store" },
   },
 
   /* Code */
@@ -142,30 +161,35 @@ const MODELS = [
     color: "#24292f", icon: "copilot", url: "https://github.com/features/copilot",
     desc: "AI help for code completion, chat, and reviews on GitHub.",
     tags: ["coding", "autocomplete", "editor"],
+    rating: { score: 4.4, count: "405", source: "G2" },
   },
   {
     name: "Claude Code", maker: "Anthropic", cat: "code", open: "closed",
     color: "#b4532a", icon: "claudecode", url: "https://www.claude.com/product/claude-code",
     desc: "An agent that writes code from your terminal or editor.",
     tags: ["coding", "terminal", "agents"],
+    rating: { score: 4.7, count: "638", source: "G2" },
   },
   {
     name: "Cursor", maker: "Anysphere", cat: "code", open: "closed",
     color: "#111827", icon: "cursor", url: "https://cursor.com",
     desc: "An AI-first code editor that can change many files at once.",
     tags: ["coding", "editor", "large changes"],
+    rating: { score: 4.6, count: "337", source: "G2" },
   },
   {
     name: "Codex", maker: "OpenAI", cat: "code", open: "closed",
     color: "#0b7f74", icon: "codex", url: "https://openai.com/codex",
     desc: "A coding agent that writes, reviews, and fixes code.",
     tags: ["coding", "agents", "review"],
+    rating: { score: 4.7, count: "25", source: "G2" },
   },
   {
     name: "OpenHands", maker: "All Hands AI", cat: "code", open: "open",
     color: "#be123c", icon: "openhands", url: "https://all-hands.dev",
     desc: "An open-source coding agent you can run on your own machine.",
     tags: ["coding", "open source", "self hosted"],
+    rating: { score: 4.3, count: "37", source: "G2" },
   },
 
   /* Audio & music */
@@ -174,24 +198,28 @@ const MODELS = [
     color: "#3730a3", icon: "elevenlabs", url: "https://elevenlabs.io",
     desc: "Natural text to speech, voice cloning, and dubbing.",
     tags: ["voice", "speech", "voice cloning"],
+    rating: { score: 4.5, count: "1,351", source: "G2" },
   },
   {
     name: "Suno", maker: "Suno", cat: "audio", open: "closed",
     color: "#d97706", icon: "suno", url: "https://suno.com",
     desc: "Creates full songs with vocals from a text prompt.",
     tags: ["music", "songs", "vocals"],
+    rating: { score: 4.4, count: "288", source: "G2" },
   },
   {
     name: "Whisper", maker: "OpenAI", cat: "audio", open: "open",
     color: "#0369a1", icon: "openai", url: "https://github.com/openai/whisper",
     desc: "An open speech-to-text model for transcripts and captions.",
     tags: ["transcription", "speech", "self hosted", "open source"],
+    rating: { score: 4.4, count: "52", source: "G2" },
   },
   {
     name: "Udio", maker: "Udio", cat: "audio", open: "closed",
     color: "#be185d", icon: "udio", url: "https://www.udio.com",
     desc: "Makes songs and music clips with fine control over style.",
     tags: ["music", "songs", "remix"],
+    rating: { score: 4.2, count: "3.8K", source: "App Store" },
   },
 ];
 
@@ -258,6 +286,11 @@ function cardHTML(m, i) {
       </div>
       <span class="badge ${m.open}">${OPEN_LABEL[m.open]}</span>
     </div>
+    <p class="rating" aria-label="Rated ${m.rating.score} out of 5 from ${m.rating.count} reviews on ${m.rating.source}">
+      <span class="stars" aria-hidden="true" style="--pct:${Math.round(m.rating.score / 5 * 100)}%">★★★★★<span class="stars-on">★★★★★</span></span>
+      <strong>${m.rating.score.toFixed(1)}</strong>
+      <span class="rating-meta">${m.rating.count} reviews · ${m.rating.source}</span>
+    </p>
     <p class="desc">${m.desc}</p>
     <ul class="tags" aria-label="Tags">
       <li class="tag" style="background:${tagBg};color:${tagFg}">${catLabel(m.cat)}</li>
