@@ -18,7 +18,7 @@ A simple website for discovering AI models. It lists popular models for chat, im
 | `public/index.html` | The page content |
 | `public/styles.css` | The visual design |
 | `public/app.js` | The model list, search, and filters |
-| `public/icons.js` | Brand logo shapes for the models |
+| `public/icons-1.js`, `icons-2.js`, `icons-3.js` | Brand logo shapes for the models |
 | `src/worker.js` | A small Cloudflare Worker that serves the `public` folder |
 | `freebuff-site.json` | Settings for publishing the site on Cloudflare |
 
@@ -49,7 +49,7 @@ All models are in the `MODELS` list at the top of `public/app.js`. Each entry lo
 
 - `cat` can be `chat`, `image`, `video`, `code`, or `audio`.
 - `open` can be `open`, `partial`, or `closed`.
-- `icon` is a key in `ICONS` in `public/icons.js`.
+- `icon` is a key in `ICONS` (defined in the `public/icons-*.js` files).
 
 ## Publish on Cloudflare
 
