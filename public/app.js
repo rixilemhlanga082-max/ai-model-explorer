@@ -19,49 +19,49 @@ const MODELS = [
   /* Chat & reasoning */
   {
     name: "ChatGPT", maker: "OpenAI", cat: "chat", open: "closed",
-    color: "#0f9d76", initial: "C", url: "https://chatgpt.com",
+    color: "#0f9d76", icon: "openai", url: "https://chatgpt.com",
     desc: "A general assistant for writing, analysis, and problem solving.",
     tags: ["writing", "assistant", "reasoning"],
   },
   {
     name: "Claude", maker: "Anthropic", cat: "chat", open: "closed",
-    color: "#cc6a45", initial: "C", url: "https://claude.ai",
+    color: "#cc6a45", icon: "claude", url: "https://claude.ai",
     desc: "Strong at long documents, careful analysis, and coding.",
     tags: ["writing", "long documents", "reasoning"],
   },
   {
     name: "Gemini", maker: "Google", cat: "chat", open: "closed",
-    color: "#4f6ef7", initial: "G", url: "https://gemini.google.com",
+    color: "#4f6ef7", icon: "gemini", url: "https://gemini.google.com",
     desc: "Google's assistant, linked to Search and Workspace.",
     tags: ["assistant", "research", "images"],
   },
   {
     name: "Grok", maker: "xAI", cat: "chat", open: "closed",
-    color: "#1f2937", initial: "G", url: "https://grok.com",
+    color: "#1f2937", icon: "grok", url: "https://grok.com",
     desc: "An assistant from xAI with access to current posts on X.",
     tags: ["assistant", "real time", "social"],
   },
   {
     name: "DeepSeek", maker: "DeepSeek", cat: "chat", open: "open",
-    color: "#4d6bfe", initial: "D", url: "https://www.deepseek.com",
+    color: "#4d6bfe", icon: "deepseek", url: "https://www.deepseek.com",
     desc: "Reasoning and chat models with open weights, at low cost.",
     tags: ["reasoning", "low cost", "math", "self hosted"],
   },
   {
     name: "Llama", maker: "Meta", cat: "chat", open: "open",
-    color: "#0866ff", initial: "L", url: "https://www.llama.com",
+    color: "#0866ff", icon: "meta", url: "https://www.llama.com",
     desc: "Open models you can run, fine-tune, or build on yourself.",
     tags: ["chat", "self hosted", "custom"],
   },
   {
     name: "Mistral", maker: "Mistral AI", cat: "chat", open: "partial",
-    color: "#e8590c", initial: "M", url: "https://mistral.ai",
+    color: "#e8590c", icon: "mistral", url: "https://mistral.ai",
     desc: "Efficient models from Europe; many sizes are released openly.",
     tags: ["chat", "self hosted", "europe"],
   },
   {
     name: "Qwen", maker: "Alibaba", cat: "chat", open: "open",
-    color: "#6d4aff", initial: "Q", url: "https://qwen.ai",
+    color: "#6d4aff", icon: "qwen", url: "https://qwen.ai",
     desc: "A large family of open models in many sizes and languages.",
     tags: ["chat", "self hosted", "multilingual"],
   },
@@ -69,37 +69,37 @@ const MODELS = [
   /* Images */
   {
     name: "Midjourney", maker: "Midjourney", cat: "image", open: "closed",
-    color: "#334155", initial: "M", url: "https://www.midjourney.com",
+    color: "#334155", icon: "midjourney", url: "https://www.midjourney.com",
     desc: "Artful, high-quality images from short text prompts.",
     tags: ["art", "illustration", "prompts"],
   },
   {
     name: "GPT Image", maker: "OpenAI", cat: "image", open: "closed",
-    color: "#e0562b", initial: "G", url: "https://openai.com",
+    color: "#e0562b", icon: "dalle", url: "https://openai.com",
     desc: "Creates and edits pictures from text, right inside ChatGPT.",
     tags: ["editing", "text in images"],
   },
   {
     name: "Stable Diffusion", maker: "Stability AI", cat: "image", open: "open",
-    color: "#9333ea", initial: "S", url: "https://stability.ai",
+    color: "#9333ea", icon: "stability", url: "https://stability.ai",
     desc: "Open image models you can run on your own computer.",
     tags: ["self hosted", "custom"],
   },
   {
     name: "FLUX", maker: "Black Forest Labs", cat: "image", open: "partial",
-    color: "#0284c7", initial: "F", url: "https://bfl.ai",
+    color: "#0284c7", icon: "flux", url: "https://bfl.ai",
     desc: "Fast, realistic image models; some versions are open.",
     tags: ["fast", "realistic"],
   },
   {
     name: "Ideogram", maker: "Ideogram", cat: "image", open: "closed",
-    color: "#e0447c", initial: "I", url: "https://ideogram.ai",
+    color: "#e0447c", icon: "ideogram", url: "https://ideogram.ai",
     desc: "Good at images with readable text, logos, and posters.",
     tags: ["text in images", "logos", "posters"],
   },
   {
     name: "Adobe Firefly", maker: "Adobe", cat: "image", open: "closed",
-    color: "#e02424", initial: "F", url: "https://firefly.adobe.com",
+    color: "#e02424", icon: "firefly", url: "https://firefly.adobe.com",
     desc: "Image tools built for commercial and design work.",
     tags: ["commercial", "design"],
   },
@@ -107,31 +107,31 @@ const MODELS = [
   /* Video */
   {
     name: "Sora", maker: "OpenAI", cat: "video", open: "closed",
-    color: "#475569", initial: "S", url: "https://sora.com",
+    color: "#475569", icon: "sora", url: "https://sora.com",
     desc: "Makes realistic video clips from text or images.",
     tags: ["storytelling", "realistic"],
   },
   {
     name: "Veo", maker: "Google DeepMind", cat: "video", open: "closed",
-    color: "#3b6fe0", initial: "V", url: "https://deepmind.google/models/veo/",
+    color: "#3b6fe0", icon: "google", url: "https://deepmind.google/models/veo/",
     desc: "Generates video with sound in Google's AI tools.",
     tags: ["sound", "realistic"],
   },
   {
     name: "Runway", maker: "Runway", cat: "video", open: "closed",
-    color: "#15803d", initial: "R", url: "https://runwayml.com",
+    color: "#15803d", icon: "runway", url: "https://runwayml.com",
     desc: "A video studio for generating, editing, and adding effects.",
     tags: ["editing", "effects"],
   },
   {
     name: "Kling", maker: "Kuaishou", cat: "video", open: "closed",
-    color: "#7c3aed", initial: "K", url: "https://klingai.com",
+    color: "#7c3aed", icon: "kling", url: "https://klingai.com",
     desc: "Produces smooth, realistic video from text and pictures.",
     tags: ["motion", "realistic"],
   },
   {
     name: "Dream Machine", maker: "Luma AI", cat: "video", open: "closed",
-    color: "#db2777", initial: "L", url: "https://lumalabs.ai/dream-machine",
+    color: "#db2777", icon: "luma", url: "https://lumalabs.ai/dream-machine",
     desc: "Turns text and images into short video clips.",
     tags: ["quick clips", "image to video"],
   },
@@ -139,31 +139,31 @@ const MODELS = [
   /* Code */
   {
     name: "GitHub Copilot", maker: "GitHub", cat: "code", open: "closed",
-    color: "#24292f", initial: "C", url: "https://github.com/features/copilot",
+    color: "#24292f", icon: "copilot", url: "https://github.com/features/copilot",
     desc: "AI help for code completion, chat, and reviews on GitHub.",
     tags: ["coding", "autocomplete", "editor"],
   },
   {
     name: "Claude Code", maker: "Anthropic", cat: "code", open: "closed",
-    color: "#b4532a", initial: "C", url: "https://www.claude.com/product/claude-code",
+    color: "#b4532a", icon: "claudecode", url: "https://www.claude.com/product/claude-code",
     desc: "An agent that writes code from your terminal or editor.",
     tags: ["coding", "terminal", "agents"],
   },
   {
     name: "Cursor", maker: "Anysphere", cat: "code", open: "closed",
-    color: "#111827", initial: "C", url: "https://cursor.com",
+    color: "#111827", icon: "cursor", url: "https://cursor.com",
     desc: "An AI-first code editor that can change many files at once.",
     tags: ["coding", "editor", "large changes"],
   },
   {
     name: "Codex", maker: "OpenAI", cat: "code", open: "closed",
-    color: "#0b7f74", initial: "C", url: "https://openai.com/codex",
+    color: "#0b7f74", icon: "codex", url: "https://openai.com/codex",
     desc: "A coding agent that writes, reviews, and fixes code.",
     tags: ["coding", "agents", "review"],
   },
   {
     name: "OpenHands", maker: "All Hands AI", cat: "code", open: "open",
-    color: "#be123c", initial: "O", url: "https://all-hands.dev",
+    color: "#be123c", icon: "openhands", url: "https://all-hands.dev",
     desc: "An open-source coding agent you can run on your own machine.",
     tags: ["coding", "open source", "self hosted"],
   },
@@ -171,25 +171,25 @@ const MODELS = [
   /* Audio & music */
   {
     name: "ElevenLabs", maker: "ElevenLabs", cat: "audio", open: "closed",
-    color: "#3730a3", initial: "E", url: "https://elevenlabs.io",
+    color: "#3730a3", icon: "elevenlabs", url: "https://elevenlabs.io",
     desc: "Natural text to speech, voice cloning, and dubbing.",
     tags: ["voice", "speech", "voice cloning"],
   },
   {
     name: "Suno", maker: "Suno", cat: "audio", open: "closed",
-    color: "#d97706", initial: "S", url: "https://suno.com",
+    color: "#d97706", icon: "suno", url: "https://suno.com",
     desc: "Creates full songs with vocals from a text prompt.",
     tags: ["music", "songs", "vocals"],
   },
   {
     name: "Whisper", maker: "OpenAI", cat: "audio", open: "open",
-    color: "#0369a1", initial: "W", url: "https://github.com/openai/whisper",
+    color: "#0369a1", icon: "openai", url: "https://github.com/openai/whisper",
     desc: "An open speech-to-text model for transcripts and captions.",
     tags: ["transcription", "speech", "self hosted", "open source"],
   },
   {
     name: "Udio", maker: "Udio", cat: "audio", open: "closed",
-    color: "#be185d", initial: "U", url: "https://www.udio.com",
+    color: "#be185d", icon: "udio", url: "https://www.udio.com",
     desc: "Makes songs and music clips with fine control over style.",
     tags: ["music", "songs", "remix"],
   },
@@ -245,10 +245,13 @@ function matches(m, q) {
 function cardHTML(m, i) {
   const tagBg = mix(m.color, "white", 0.86);
   const tagFg = mix(m.color, "black", 0.28);
+  const tint = mix(m.color, "white", 0.9);
+  const edge = mix(m.color, "white", 0.8);
+  const ic = ICONS[m.icon];
   return `
   <article class="card" style="--c:${m.color};animation-delay:${Math.min(i, 11) * 35}ms">
     <div class="card-top">
-      <span class="avatar" aria-hidden="true">${m.initial}</span>
+      <span class="avatar${ic && ic.mono ? " mono" : ""}" style="--tint:${tint};--edge:${edge};--logo:${m.color}" aria-hidden="true">${iconHTML(m.icon)}</span>
       <div class="title">
         <h3>${m.name}</h3>
         <p class="maker">${m.maker}</p>
