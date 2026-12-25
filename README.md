@@ -7,7 +7,7 @@ A simple website for discovering AI models. It lists popular models for chat, im
 - 28 AI models in 5 categories: chat & reasoning, images, video, code, audio & music
 - Search by name, maker, task, or tag
 - Category filters with model counts
-- Each card shows the maker logo, a short description, tags, and whether the model has open weights
+- Each card shows the maker logo, a star rating with its review source, a short description, tags, and whether the model has open weights
 - A short "How to choose a model" guide
 - Light and dark themes, with a switch in the header
 - Works on phones and computers
@@ -46,12 +46,14 @@ All models are in the `MODELS` list at the top of `public/app.js`. Each entry lo
   color: "#0f9d76", icon: "openai", url: "https://chatgpt.com",
   desc: "A general assistant for writing, analysis, and problem solving.",
   tags: ["writing", "assistant", "reasoning"],
+  rating: { score: 4.6, count: "6,602", source: "G2" },
 }
 ```
 
 - `cat` can be `chat`, `image`, `video`, `code`, or `audio`.
 - `open` can be `open`, `partial`, or `closed`.
 - `icon` is a key in `ICONS` (defined in the `public/icons-*.js` files).
+- `rating` holds the score out of 5, the review count as shown on the source site, and the source name.
 
 ## Publish on Cloudflare
 
@@ -59,6 +61,6 @@ This project is made for Cloudflare Sites. Connect this repository in Cloudflare
 
 ## Note
 
-AI models change fast. Names, prices, and features can move. Always check the official site before you decide.
+AI models change fast. Names, prices, and features can move. Ratings come from G2, Google Play, the App Store, and Product Hunt. Check the official site before you decide.
 
 Model names and logos are trademarks of their owners. Brand icon files come from [LobeHub Icons](https://github.com/lobehub/lobe-icons) (MIT License).
