@@ -1,2 +1,58 @@
-# ai-model-explorer
-A simple website for discovering AI models. Search and compare models for chat, images, video, code, and audio.
+# AI Model Explorer
+
+A simple website for discovering AI models. It lists popular models for chat, images, video, code, and audio. Visitors can search by name or task, filter by category, and open each model's official site.
+
+## Features
+
+- 28 AI models in 5 categories: chat & reasoning, images, video, code, audio & music
+- Search by name, maker, task, or tag
+- Category filters with model counts
+- Each card shows the maker, a short description, tags, and whether the model has open weights
+- A short "How to choose a model" guide
+- Works on phones and computers
+
+## Files
+
+| Path | What it is |
+| --- | --- |
+| `public/index.html` | The page content |
+| `public/styles.css` | The visual design |
+| `public/app.js` | The model list, search, and filters |
+| `src/worker.js` | A small Cloudflare Worker that serves the `public` folder |
+| `freebuff-site.json` | Settings for publishing the site on Cloudflare |
+
+## Run it locally
+
+Open `public/index.html` in a web browser. That is enough to try the site.
+
+Or run a small local server:
+
+```sh
+python3 -m http.server 3000 --directory public
+```
+
+Then open <http://localhost:3000>.
+
+## Edit the model list
+
+All models are in the `MODELS` list at the top of `public/app.js`. Each entry looks like this:
+
+```js
+{
+  name: "ChatGPT", maker: "OpenAI", cat: "chat", open: "closed",
+  color: "#0f9d76", initial: "C", url: "https://chatgpt.com",
+  desc: "A general assistant for writing, analysis, and problem solving.",
+  tags: ["writing", "assistant", "reasoning"],
+}
+```
+
+- `cat` can be `chat`, `image`, `video`, `code`, or `audio`.
+- `open` can be `open`, `partial`, or `closed`.
+
+## Publish on Cloudflare
+
+This project is made for Cloudflare Sites. Connect this repository in Cloudflare, or deploy the `public` folder as a static site.
+
+## Note
+
+AI models change fast. Names, prices, and features can move. Always check the official site before you decide.
