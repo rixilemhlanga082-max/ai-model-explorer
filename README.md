@@ -9,6 +9,7 @@ A simple website for discovering AI models. It lists popular models for chat, im
 - Category filters with model counts
 - Each card shows the maker logo, a short description, tags, and whether the model has open weights
 - A short "How to choose a model" guide
+- Light and dark themes, with a switch in the header
 - Works on phones and computers
 
 ## Files
@@ -16,9 +17,10 @@ A simple website for discovering AI models. It lists popular models for chat, im
 | Path | What it is |
 | --- | --- |
 | `public/index.html` | The page content |
-| `public/styles.css` | The visual design |
+| `public/styles.css` | The visual design and both themes |
 | `public/app.js` | The model list, search, and filters |
 | `public/icons-1.js`, `icons-2.js`, `icons-3.js` | Brand logo shapes for the models |
+| `public/theme.js` | Light / dark theme logic |
 | `src/worker.js` | A small Cloudflare Worker that serves the `public` folder |
 | `freebuff-site.json` | Settings for publishing the site on Cloudflare |
 
