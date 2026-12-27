@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="cost.css">
   <link rel="stylesheet" href="lang.css">
+  <link rel="stylesheet" href="playground.css">
   <script src="theme.js"></script>
 </head>
 <body>
@@ -21,6 +22,7 @@
       <nav class="nav" aria-label="Main">
         <a href="#models" data-i18n="navModels">Models</a>
         <a href="#cost" data-i18n="navCosts">Costs</a>
+        <a href="#playground" data-pg="nav">Playground</a>
         <a href="#choose" data-i18n="navChoose">How to choose</a>
       </nav>
       <select id="lang-select" class="lang-btn" aria-label="Language"></select>
@@ -117,6 +119,44 @@
       </div>
     </section>
 
+    <section class="pg" id="playground">
+      <div class="wrap">
+        <p class="eyebrow" data-pg="eyebrow">Side-by-side playground</p>
+        <h2 data-pg="title">Ask one prompt. Compare real answers.</h2>
+        <p class="section-lede" data-pg="lede">Type a prompt, pick two or three models, and watch their answers arrive at the same time. You need your own OpenRouter API key.</p>
+
+        <div class="pg-key">
+          <label class="pg-label" for="pg-key" data-pg="keyLabel">OpenRouter API key</label>
+          <div class="pg-key-row">
+            <input id="pg-key" type="password" placeholder="Paste your key (starts with sk-or-)" autocomplete="off" spellcheck="false">
+            <button type="button" id="pg-save-key" class="btn" data-pg="saveKey">Save key</button>
+            <button type="button" id="pg-clear-key" class="pg-ghost" data-pg="clearKey">Remove</button>
+          </div>
+          <p class="pg-help" data-pg="keyHelp">One key works for most models. Get a key at openrouter.ai/keys. Free models end in :free.</p>
+          <p class="pg-status" id="pg-key-status" aria-live="polite"></p>
+        </div>
+
+        <label class="pg-label" for="pg-prompt" data-pg="promptLabel">Your prompt</label>
+        <textarea id="pg-prompt" class="pg-prompt" rows="3" maxlength="4000" placeholder="Ask the models something…"></textarea>
+
+        <div class="pg-actions">
+          <button type="button" id="pg-run" class="btn" data-pg="run">Run prompt</button>
+          <button type="button" id="pg-stop" class="pg-ghost" data-pg="stop" hidden>Stop</button>
+          <button type="button" id="pg-sample" class="pg-ghost" data-pg="sample">Run sample</button>
+          <p class="pg-note" data-pg="note">Your key stays in this browser. Answers come straight from OpenRouter.</p>
+        </div>
+        <p class="pg-status" id="pg-msg" aria-live="polite"></p>
+
+        <div class="pg-panes" id="pg-panes"></div>
+        <datalist id="pg-models"></datalist>
+
+        <div class="pg-more">
+          <button type="button" id="pg-add" class="pg-ghost" data-pg="addModel">Add a third model</button>
+        </div>
+        <p class="pg-disclaimer" data-pg="disclaimer">Models can be wrong. Usage is billed to your OpenRouter account, except for :free models.</p>
+      </div>
+    </section>
+
     <section class="choose" id="choose">
       <div class="wrap">
         <h2 data-i18n="chooseTitle">How to choose a model</h2>
@@ -177,5 +217,7 @@
   <script src="lang-zh.js"></script>
   <script src="app.js"></script>
   <script src="cost.js"></script>
+  <script src="pg-lang.js"></script>
+  <script src="playground.js"></script>
 </body>
 </html>
