@@ -10,6 +10,7 @@ A simple website for discovering AI models. It lists popular models for chat, im
 - Each card shows the maker logo, a star rating with its review source, a short description, tags, and whether the model has open weights
 - A short "How to choose a model" guide
 - A monthly cost estimator: slide your input and output token use to compare API list prices
+- A side-by-side playground: type one prompt and watch two or three models stream answers at the same time, using the visitor's own OpenRouter API key (plus a clearly labelled sample mode with fixed text)
 - Six languages: English, Spanish, French, German, Portuguese, and Chinese (Simplified). The choice is saved in the browser
 - Light and dark themes, with a switch in the header
 - Works on phones and computers
@@ -26,6 +27,9 @@ A simple website for discovering AI models. It lists popular models for chat, im
 | `public/lang.js` | Language engine and English text |
 | `public/lang-es.js`, `lang-fr.js`, `lang-de.js`, `lang-pt.js`, `lang-zh.js` | Translations |
 | `public/lang.css` | Styles for the language picker |
+| `public/playground.js` | Side-by-side prompt playground with streaming |
+| `public/playground.css` | Styles for the playground |
+| `public/pg-lang.js` | Playground text in six languages |
 | `public/icons-1.js`, `icons-2.js`, `icons-3.js` | Brand logo shapes for the models |
 | `public/theme.js` | Light / dark theme logic |
 | `src/worker.js` | A small Cloudflare Worker that serves the `public` folder |
@@ -63,6 +67,10 @@ All models are in the `MODELS` list at the top of `public/app.js`. Each entry lo
 - `rating` holds the score out of 5, the review count as shown on the source site, and the source name.
 
 To add a language, copy `public/lang-es.js`, rename it, translate the strings, and add a script tag for it in `public/index.html`. The description and tags for each model go in that file too.
+
+## Playground key
+
+The playground calls OpenRouter directly from the browser with the visitor's own API key. The key is saved only in that browser's local storage and is sent only to `openrouter.ai`. No key is stored in this repository or on the site. Do not put a shared key in the code: anyone could read it.
 
 ## Publish on Cloudflare
 
