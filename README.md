@@ -10,6 +10,7 @@ A simple website for discovering AI models. It lists popular models for chat, im
 - Each card shows the maker logo, a star rating with its review source, a short description, tags, and whether the model has open weights
 - A short "How to choose a model" guide
 - A monthly cost estimator: slide your input and output token use to compare API list prices
+- Six languages: English, Spanish, French, German, Portuguese, and Chinese (Simplified). The choice is saved in the browser
 - Light and dark themes, with a switch in the header
 - Works on phones and computers
 
@@ -22,6 +23,9 @@ A simple website for discovering AI models. It lists popular models for chat, im
 | `public/app.js` | The model list, search, and filters |
 | `public/cost.js` | API list prices and the cost estimator |
 | `public/cost.css` | Styles for the cost estimator section |
+| `public/lang.js` | Language engine and English text |
+| `public/lang-es.js`, `lang-fr.js`, `lang-de.js`, `lang-pt.js`, `lang-zh.js` | Translations |
+| `public/lang.css` | Styles for the language picker |
 | `public/icons-1.js`, `icons-2.js`, `icons-3.js` | Brand logo shapes for the models |
 | `public/theme.js` | Light / dark theme logic |
 | `src/worker.js` | A small Cloudflare Worker that serves the `public` folder |
@@ -57,6 +61,8 @@ All models are in the `MODELS` list at the top of `public/app.js`. Each entry lo
 - `open` can be `open`, `partial`, or `closed`.
 - `icon` is a key in `ICONS` (defined in the `public/icons-*.js` files).
 - `rating` holds the score out of 5, the review count as shown on the source site, and the source name.
+
+To add a language, copy `public/lang-es.js`, rename it, translate the strings, and add a script tag for it in `public/index.html`. The description and tags for each model go in that file too.
 
 ## Publish on Cloudflare
 
