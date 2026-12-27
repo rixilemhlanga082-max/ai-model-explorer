@@ -291,11 +291,7 @@ function cardHTML(m, i) {
       </div>
       <span class="badge ${m.open}">${trOpen(m.open, OPEN_LABEL[m.open])}</span>
     </div>
-    <p class="rating" aria-label="${tr("ratedAria", { score: m.rating.score, count: m.rating.count, source: m.rating.source })}">
-      <span class="stars" aria-hidden="true" style="--pct:${Math.round(m.rating.score / 5 * 100)}%">★★★★★<span class="stars-on">★★★★★</span></span>
-      <strong>${m.rating.score.toFixed(1)}</strong>
-      <span class="rating-meta">${tr("reviews", { count: m.rating.count })} · ${m.rating.source}</span>
-    </p>
+    ${domainsHTML(m)}
     <p class="desc">${trDesc(m.name, m.desc)}</p>
     <ul class="tags" aria-label="Tags">
       <li class="tag" style="background:${tagBg};color:${tagFg}">${trCat(m.cat, catLabel(m.cat))}</li>
