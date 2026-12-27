@@ -8,6 +8,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236250ff'/%3E%3Cpath d='M16 5.5l2.7 7.8 7.8 2.7-7.8 2.7L16 26.5l-2.7-7.8L5.5 16l7.8-2.7z' fill='%23fff'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="cost.css">
+  <link rel="stylesheet" href="lang.css">
   <script src="theme.js"></script>
 </head>
 <body>
@@ -15,13 +16,14 @@
     <div class="wrap">
       <a class="brand" href="#top" aria-label="AI Model Explorer home">
         <span class="brand-mark" aria-hidden="true">✦</span>
-        <span>AI Model Explorer</span>
+        <span data-i18n="brand">AI Model Explorer</span>
       </a>
       <nav class="nav" aria-label="Main">
-        <a href="#models">Models</a>
-        <a href="#cost">Costs</a>
-        <a href="#choose">How to choose</a>
+        <a href="#models" data-i18n="navModels">Models</a>
+        <a href="#cost" data-i18n="navCosts">Costs</a>
+        <a href="#choose" data-i18n="navChoose">How to choose</a>
       </nav>
+      <select id="lang-select" class="lang-btn" aria-label="Language"></select>
       <button type="button" class="theme-btn" id="theme-toggle" aria-label="Switch to dark theme" title="Switch to dark theme" aria-pressed="false">
         <svg class="icon-moon" viewBox="0 0 20 20" aria-hidden="true">
           <path d="M16.5 12.3A7 7 0 0 1 7.7 3.5a7 7 0 1 0 8.8 8.8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
@@ -37,27 +39,27 @@
   <main id="top">
     <section class="hero">
       <div class="wrap">
-        <p class="eyebrow">Model directory</p>
-        <h1>Find the right AI model <span class="grad">for your task</span></h1>
-        <p class="lede">A clear list of popular AI models for writing, images, video, code, and sound. Search by name or by what you want to do.</p>
+        <p class="eyebrow" data-i18n="eyebrow">Model directory</p>
+        <h1><span data-i18n="heroTitle1">Find the right AI model</span> <span class="grad" data-i18n="heroTitle2">for your task</span></h1>
+        <p class="lede" data-i18n="lede">A clear list of popular AI models for writing, images, video, code, and sound. Search by name or by what you want to do.</p>
 
         <form class="search" role="search" id="search-form">
           <svg class="icon" viewBox="0 0 20 20" width="19" height="19" aria-hidden="true">
             <circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/>
             <path d="M13.6 13.6 17.5 17.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
           </svg>
-          <input id="search" type="search" placeholder="Search: image, coding, voice, open weights…" autocomplete="off" aria-label="Search models">
-          <button type="button" id="clear-search" class="clear-btn" hidden>Clear</button>
+          <input id="search" type="search" placeholder="Search: image, coding, voice, open weights…" data-i18n-placeholder="searchPlaceholder" autocomplete="off" aria-label="Search models" data-i18n-aria="searchAria">
+          <button type="button" id="clear-search" class="clear-btn" data-i18n="clear" hidden>Clear</button>
         </form>
 
         <div class="quick" aria-label="Popular searches">
-          <span>Try:</span>
-          <button type="button" class="quick-chip" data-q="image">images</button>
-          <button type="button" class="quick-chip" data-q="coding">coding</button>
-          <button type="button" class="quick-chip" data-q="video">video</button>
-          <button type="button" class="quick-chip" data-q="voice">voice</button>
-          <button type="button" class="quick-chip" data-q="music">music</button>
-          <button type="button" class="quick-chip" data-q="open">open weights</button>
+          <span data-i18n="tryLabel">Try:</span>
+          <button type="button" class="quick-chip" data-q="image" data-i18n="qImage">images</button>
+          <button type="button" class="quick-chip" data-q="coding" data-i18n="qCode">coding</button>
+          <button type="button" class="quick-chip" data-q="video" data-i18n="qVideo">video</button>
+          <button type="button" class="quick-chip" data-q="voice" data-i18n="qVoice">voice</button>
+          <button type="button" class="quick-chip" data-q="music" data-i18n="qMusic">music</button>
+          <button type="button" class="quick-chip" data-q="open" data-i18n="qOpen">open weights</button>
         </div>
       </div>
     </section>
@@ -72,73 +74,73 @@
         <div class="grid" id="grid"></div>
 
         <div class="empty" id="empty" hidden>
-          <h3>No models found</h3>
-          <p id="empty-text">Try a different word, or clear the filters.</p>
-          <button type="button" class="btn" id="reset">Clear filters</button>
+          <h3 data-i18n="noModelsTitle">No models found</h3>
+          <p id="empty-text" data-i18n="emptyHint">Try a different word, or clear the filters.</p>
+          <button type="button" class="btn" id="reset" data-i18n="clearFilters">Clear filters</button>
         </div>
       </div>
     </section>
 
     <section class="cost" id="cost">
       <div class="wrap">
-        <p class="eyebrow">Cost estimator</p>
-        <h2>Estimate your monthly API cost</h2>
-        <p class="section-lede">Slide your monthly token use. Each price is the model's public API list price per 1 million tokens.</p>
+        <p class="eyebrow" data-i18n="costEyebrow">Cost estimator</p>
+        <h2 data-i18n="costTitle">Estimate your monthly API cost</h2>
+        <p class="section-lede" data-i18n="costLede">Slide your monthly token use. Each price is the model's public API list price per 1 million tokens.</p>
 
         <div class="sliders">
           <div class="slider">
             <div class="slider-head">
-              <label for="in-range">Input tokens per month</label>
+              <label for="in-range" data-i18n="inLabel">Input tokens per month</label>
               <output id="in-val" for="in-range">10M tokens</output>
             </div>
             <input type="range" id="in-range" min="0" max="9" step="1" value="3" aria-describedby="in-help">
             <div class="slider-ends" aria-hidden="true"><span>1M</span><span>1B</span></div>
-            <p class="slider-help" id="in-help">Text you send to the model.</p>
+            <p class="slider-help" id="in-help" data-i18n="inHelp">Text you send to the model.</p>
           </div>
           <div class="slider">
             <div class="slider-head">
-              <label for="out-range">Output tokens per month</label>
+              <label for="out-range" data-i18n="outLabel">Output tokens per month</label>
               <output id="out-val" for="out-range">5M tokens</output>
             </div>
             <input type="range" id="out-range" min="0" max="9" step="1" value="2" aria-describedby="out-help">
             <div class="slider-ends" aria-hidden="true"><span>1M</span><span>1B</span></div>
-            <p class="slider-help" id="out-help">Text the model writes back.</p>
+            <p class="slider-help" id="out-help" data-i18n="outHelp">Text the model writes back.</p>
           </div>
         </div>
 
-        <h3 class="cost-sub">Models priced per token, cheapest first</h3>
+        <h3 class="cost-sub" data-i18n="costSub1">Models priced per token, cheapest first</h3>
         <div class="cost-list" id="cost-list"></div>
-        <p class="cost-note">These are list prices for API use, not chat subscriptions. Prices can change, so check the pricing link first. Images and video usually cost more than text, because they are not billed per token.</p>
+        <p class="cost-note" data-i18n="costNote">These are list prices for API use, not chat subscriptions. Prices can change, so check the pricing link first. Images and video usually cost more than text, because they are not billed per token.</p>
 
-        <h3 class="cost-sub">Other models: not charged per token</h3>
+        <h3 class="cost-sub" data-i18n="costSub2">Other models: not charged per token</h3>
         <div class="other-list" id="other-list"></div>
       </div>
     </section>
 
     <section class="choose" id="choose">
       <div class="wrap">
-        <h2>How to choose a model</h2>
-        <p class="section-lede">Four quick checks before you sign up or pay.</p>
+        <h2 data-i18n="chooseTitle">How to choose a model</h2>
+        <p class="section-lede" data-i18n="chooseLede">Four quick checks before you sign up or pay.</p>
         <div class="tips">
           <div class="tip">
             <div class="tip-num" aria-hidden="true">1</div>
-            <h3>Start with the task</h3>
-            <p>Pick the job first: writing, images, video, code, or sound. Then compare models in that group.</p>
+            <h3 data-i18n="tip1Title">Start with the task</h3>
+            <p data-i18n="tip1Text">Pick the job first: writing, images, video, code, or sound. Then compare models in that group.</p>
           </div>
           <div class="tip">
             <div class="tip-num" aria-hidden="true">2</div>
-            <h3>Check the price</h3>
-            <p>Many tools have a free plan. Paid plans add more use, better models, or team features.</p>
+            <h3 data-i18n="tip2Title">Check the price</h3>
+            <p data-i18n="tip2Text">Many tools have a free plan. Paid plans add more use, better models, or team features.</p>
           </div>
           <div class="tip">
             <div class="tip-num" aria-hidden="true">3</div>
-            <h3>Think about privacy</h3>
-            <p>Do not put private data in a tool you do not trust. Self-hosted models keep data on your own machine.</p>
+            <h3 data-i18n="tip3Title">Think about privacy</h3>
+            <p data-i18n="tip3Text">Do not put private data in a tool you do not trust. Self-hosted models keep data on your own machine.</p>
           </div>
           <div class="tip">
             <div class="tip-num" aria-hidden="true">4</div>
-            <h3>Try open weights</h3>
-            <p>Open models can be run or changed by anyone. They are good for custom work and tight budgets.</p>
+            <h3 data-i18n="tip4Title">Try open weights</h3>
+            <p data-i18n="tip4Text">Open models can be run or changed by anyone. They are good for custom work and tight budgets.</p>
           </div>
         </div>
       </div>
@@ -151,7 +153,7 @@
             <circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/>
             <path d="M10 9v5M10 6.2v.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
           </svg>
-          <span>AI models change fast. Names, prices, features, and ratings can move. Ratings come from public review sites and app stores (G2, Google Play, App Store, Product Hunt). Always check the official site before you decide.</span>
+          <span data-i18n="noteText">AI models change fast. Names, prices, features, and ratings can move. Ratings come from public review sites and app stores (G2, Google Play, App Store, Product Hunt). Always check the official site before you decide.</span>
         </p>
       </div>
     </section>
@@ -159,14 +161,20 @@
 
   <footer class="site-footer">
     <div class="wrap">
-      <p>AI Model Explorer — a simple guide to AI models.</p>
-      <p>Model names, logos, and trademarks belong to their owners. Brand icons from LobeHub Icons (MIT).</p>
+      <p data-i18n="foot1">AI Model Explorer — a simple guide to AI models.</p>
+      <p data-i18n="foot2">Model names, logos, and trademarks belong to their owners. Brand icons from LobeHub Icons (MIT).</p>
     </div>
   </footer>
 
   <script src="icons-1.js"></script>
   <script src="icons-2.js"></script>
   <script src="icons-3.js"></script>
+  <script src="lang.js"></script>
+  <script src="lang-es.js"></script>
+  <script src="lang-fr.js"></script>
+  <script src="lang-de.js"></script>
+  <script src="lang-pt.js"></script>
+  <script src="lang-zh.js"></script>
   <script src="app.js"></script>
   <script src="cost.js"></script>
 </body>
