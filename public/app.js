@@ -257,10 +257,15 @@ function matches(m, q) {
     m.name,
     m.maker,
     m.desc,
+    trDesc(m.name, ""),
     ...m.tags,
+    ...m.tags.map(trTag),
     OPEN_LABEL[m.open],
+    trOpen(m.open, ""),
     catLabel(m.cat),
+    trCat(m.cat, ""),
     m.open === "open" ? "open source" : "",
+    m.open === "open" ? trTag("open source") : "",
   ]
     .join(" ")
     .toLowerCase();
@@ -284,20 +289,20 @@ function cardHTML(m, i) {
         <h3>${m.name}</h3>
         <p class="maker">${m.maker}</p>
       </div>
-      <span class="badge ${m.open}">${OPEN_LABEL[m.open]}</span>
+      <span class="badge ${m.open}">${trOpen(m.open, OPEN_LABEL[m.open])}</span>
     </div>
-    <p class="rating" aria-label="Rated ${m.rating.score} out of 5 from ${m.rating.count} reviews on ${m.rating.source}">
+    <p class="rating" aria-label="${tr("ratedAria", { score: m.rating.score, count: m.rating.count, source: m.rating.source })}">
       <span class="stars" aria-hidden="true" style="--pct:${Math.round(m.rating.score / 5 * 100)}%">★★★★★<span class="stars-on">★★★★★</span></span>
       <strong>${m.rating.score.toFixed(1)}</strong>
-      <span class="rating-meta">${m.rating.count} reviews · ${m.rating.source}</span>
+      <span class="rating-meta">${tr("reviews", { count: m.rating.count })} · ${m.rating.source}</span>
     </p>
-    <p class="desc">${m.desc}</p>
+    <p class="desc">${trDesc(m.name, m.desc)}</p>
     <ul class="tags" aria-label="Tags">
-      <li class="tag" style="background:${tagBg};color:${tagFg}">${catLabel(m.cat)}</li>
-      ${m.tags.map((t) => `<li class="tag">${t}</li>`).join("")}
+      <li class="tag" style="background:${tagBg};color:${tagFg}">${trCat(m.cat, catLabel(m.cat))}</li>
+      ${m.tags.map((t) => `<li class="tag">${trTag(t)}</li>`).join("")}
     </ul>
     <a class="visit" href="${m.url}" target="_blank" rel="noopener noreferrer">
-      Visit official site
+      ${tr("visit")}
       <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
         <path d="M6 3h7v7M13 3 3 13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
@@ -308,7 +313,7 @@ function cardHTML(m, i) {
 function buildChips() {
   chips.innerHTML = CATEGORIES.map((c) => {
     const n = c.id === "all" ? MODELS.length : MODELS.filter((m) => m.cat === c.id).length;
-    return `<button type="button" class="chip" data-cat="${c.id}" aria-pressed="false">${c.label}<span class="chip-n">${n}</span></button>`;
+    return `<button type="button" class="chip" data-cat="${c.id}" aria-pressed="false">${trCat(c.id, c.label)}<span class="chip-n">${n}</span></button>`;
   }).join("");
 }
 
@@ -323,17 +328,17 @@ function render() {
   empty.hidden = list.length !== 0;
 
   if (list.length === 0) {
-    const where = activeCat === "all" ? "" : ` in ${catLabel(activeCat)}`;
+    const where = activeCat === "all" ? "" : tr("inCat", { cat: trCat(activeCat, catLabel(activeCat)) });
     emptyText.textContent =
       query.trim() !== ""
-        ? `No models match "${query.trim()}"${where}. Try a different word, or clear the filters.`
-        : `No models${where}. Clear the filters to see all models.`;
+        ? tr("emptyQuery", { q: query.trim(), where })
+        : tr("emptyNone", { where });
   }
 
   count.textContent =
     list.length === 0
-      ? "No models found"
-      : `Showing ${list.length} of ${MODELS.length} models`;
+      ? tr("countNone")
+      : tr("countShowing", { n: list.length, t: MODELS.length });
 
   chips.querySelectorAll(".chip").forEach((b) => {
     b.setAttribute("aria-pressed", String(b.dataset.cat === activeCat));
