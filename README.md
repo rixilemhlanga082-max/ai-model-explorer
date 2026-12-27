@@ -7,7 +7,8 @@ A simple website for discovering AI models. It lists popular models for chat, im
 - 28 AI models in 5 categories: chat & reasoning, images, video, code, audio & music
 - Search by name, maker, task, or tag
 - Category filters with model counts
-- Each card shows the maker logo, a star rating with its review source, a short description, tags, and whether the model has open weights
+- Each card shows the maker logo, a short description, tags, and whether the model has open weights
+- Domain scores on each card instead of one overall score: coding, math & science, legal, finance, and healthcare. Each score comes from a public test, links to its source, and names the model version that was tested. Missing scores show "No score" rather than a guess
 - A short "How to choose a model" guide
 - A monthly cost estimator: slide your input and output token use to compare API list prices
 - A side-by-side playground: type one prompt and watch two or three models stream answers at the same time, using the visitor's own OpenRouter API key (plus a clearly labelled sample mode with fixed text)
@@ -24,6 +25,8 @@ A simple website for discovering AI models. It lists popular models for chat, im
 | `public/app.js` | The model list, search, and filters |
 | `public/cost.js` | API list prices and the cost estimator |
 | `public/cost.css` | Styles for the cost estimator section |
+| `public/scores.js` | Domain score data, sources, and the score panel on cards |
+| `public/scores.css` | Styles for the domain score panel |
 | `public/lang.js` | Language engine and English text |
 | `public/lang-es.js`, `lang-fr.js`, `lang-de.js`, `lang-pt.js`, `lang-zh.js` | Translations |
 | `public/lang.css` | Styles for the language picker |
@@ -64,9 +67,21 @@ All models are in the `MODELS` list at the top of `public/app.js`. Each entry lo
 - `cat` can be `chat`, `image`, `video`, `code`, or `audio`.
 - `open` can be `open`, `partial`, or `closed`.
 - `icon` is a key in `ICONS` (defined in the `public/icons-*.js` files).
-- `rating` holds the score out of 5, the review count as shown on the source site, and the source name.
+- `rating` is kept from the earlier star-rating version and is no longer shown on cards.
 
 To add a language, copy `public/lang-es.js`, rename it, translate the strings, and add a script tag for it in `public/index.html`. The description and tags for each model go in that file too.
+
+## Domain scores
+
+Domain scores are in the `DOMAIN_SCORES` list near the top of `public/scores.js`. Each entry is `[score %, tested model version, benchmark, source URL]`. The scores come from published tests, checked in December 2026:
+
+- Coding: Terminal-Bench 4.1 (LiveCodeBench for Llama)
+- Math & science: GPQA Diamond (a graduate science test; no public AIME math scores were found for these versions)
+- Legal: LegalBench or the Vals Legal Index (Vals AI)
+- Finance: Vals Finance Index (Vals AI)
+- Healthcare: MedQA (Vals AI). That test closed in April 2026, so its scores are for older model versions.
+
+Image, video, and audio tools are not scored, because these tests cover text models only. For tools that use several models (GitHub Copilot, Cursor, OpenHands), other domains depend on the model the user picks in the tool. Do not add a score without a real published source.
 
 ## Playground key
 
@@ -78,6 +93,6 @@ This project is made for Cloudflare Sites. Connect this repository in Cloudflare
 
 ## Note
 
-AI models change fast. Names, prices, and features can move. Ratings come from G2, Google Play, the App Store, and Product Hunt. Check the official site before you decide.
+AI models change fast. Names, prices, and features can move. Scores come from published tests and can change with new model versions. Check the official site before you decide.
 
 Model names and logos are trademarks of their owners. Brand icon files come from [LobeHub Icons](https://github.com/lobehub/lobe-icons) (MIT License).
