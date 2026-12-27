@@ -205,15 +205,12 @@ button { font: inherit; color: inherit; }
 }
 
 .brand-mark {
-  display: grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 9px;
-  background: linear-gradient(135deg, #6d5cff, #0ea5e9);
-  color: #fff;
-  font-size: 15px;
-  box-shadow: 0 4px 12px rgba(93, 76, 255, .35);
+  display: block;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(18, 120, 255, .32);
 }
 
 .nav { display: flex; gap: 4px; }
