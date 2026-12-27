@@ -114,7 +114,7 @@ const SCORE_LANG = {
     noScore: "No score", notText: "Not rated by domain. These tests cover text models only.",
     tool: "Other domains depend on the model chosen in the tool.",
     tested: "Tested: {model} · {bench}",
-    note: "These are published test results, not review stars. Tests: Terminal-Bench 4.1 (coding tasks), GPQA Diamond (graduate science, used here for math and science), LegalBench and Vals Finance Index (Vals AI), MedQA (medical exam; that test closed in April 2026, so its scores are for older versions). Tests differ by maker and some scores are for an older model version. Point at a score to see which version was tested, or click it to open the source.",
+    note: "These are published test results, not the star ratings shown above the scores. Tests: Terminal-Bench 4.1 (coding tasks), GPQA Diamond (graduate science, used here for math and science), LegalBench and Vals Finance Index (Vals AI), MedQA (medical exam; that test closed in April 2026, so its scores are for older versions). Tests differ by maker and some scores are for an older model version. Point at a score to see which version was tested, or click it to open the source.",
   },
   es: {
     title: "Puntuación por área",
@@ -122,7 +122,7 @@ const SCORE_LANG = {
     noScore: "Sin puntuación", notText: "Sin puntuación por área. Estas pruebas solo cubren modelos de texto.",
     tool: "Las demás áreas dependen del modelo que elijas en la herramienta.",
     tested: "Probado: {model} · {bench}",
-    note: "Son resultados publicados de pruebas, no estrellas de reseñas. Pruebas: Terminal-Bench 4.1 (tareas de código), GPQA Diamond (ciencia de nivel avanzado, usada aquí para matemáticas y ciencia), LegalBench y Vals Finance Index (Vals AI), MedQA (examen médico; esa prueba se cerró en abril de 2026, así que sus notas son de versiones anteriores). Las pruebas varían según el fabricante y algunas notas son de una versión anterior del modelo. Pasa el cursor sobre una nota para ver qué versión se probó, o pulsa para abrir la fuente.",
+    note: "Son resultados publicados de pruebas, no las estrellas que aparecen encima de las notas. Pruebas: Terminal-Bench 4.1 (tareas de código), GPQA Diamond (ciencia de nivel avanzado, usada aquí para matemáticas y ciencia), LegalBench y Vals Finance Index (Vals AI), MedQA (examen médico; esa prueba se cerró en abril de 2026, así que sus notas son de versiones anteriores). Las pruebas varían según el fabricante y algunas notas son de una versión anterior del modelo. Pasa el cursor sobre una nota para ver qué versión se probó, o pulsa para abrir la fuente.",
   },
   fr: {
     title: "Notes par domaine",
@@ -130,7 +130,7 @@ const SCORE_LANG = {
     noScore: "Pas de note", notText: "Pas de note par domaine. Ces tests ne couvrent que les modèles de texte.",
     tool: "Les autres domaines dépendent du modèle choisi dans l'outil.",
     tested: "Testé : {model} · {bench}",
-    note: "Ce sont des résultats de tests publiés, pas des étoiles d'avis. Tests : Terminal-Bench 4.1 (tâches de code), GPQA Diamond (science de niveau avancé, utilisée ici pour les maths et les sciences), LegalBench et Vals Finance Index (Vals AI), MedQA (examen médical ; ce test a fermé en avril 2026, ses notes portent donc sur d'anciennes versions). Les tests varient selon le fabricant et certaines notes portent sur une version antérieure du modèle. Survolez une note pour voir la version testée, ou cliquez pour ouvrir la source.",
+    note: "Ce sont des résultats de tests publiés, pas les étoiles affichées au-dessus des notes. Tests : Terminal-Bench 4.1 (tâches de code), GPQA Diamond (science de niveau avancé, utilisée ici pour les maths et les sciences), LegalBench et Vals Finance Index (Vals AI), MedQA (examen médical ; ce test a fermé en avril 2026, ses notes portent donc sur d'anciennes versions). Les tests varient selon le fabricant et certaines notes portent sur une version antérieure du modèle. Survolez une note pour voir la version testée, ou cliquez pour ouvrir la source.",
   },
   de: {
     title: "Noten nach Bereich",
@@ -138,7 +138,7 @@ const SCORE_LANG = {
     noScore: "Keine Note", notText: "Keine Noten nach Bereich. Diese Tests gelten nur für Textmodelle.",
     tool: "Die anderen Bereiche hängen vom gewählten Modell im Tool ab.",
     tested: "Getestet: {model} · {bench}",
-    note: "Das sind veröffentlichte Testergebnisse, keine Bewertungssterne. Tests: Terminal-Bench 4.1 (Programmieraufgaben), GPQA Diamond (Wissenschaft auf hohem Niveau, hier für Mathe und Wissenschaft genutzt), LegalBench und Vals Finance Index (Vals AI), MedQA (Medizinprüfung; dieser Test wurde im April 2026 geschlossen, seine Noten gelten daher für ältere Versionen). Die Tests unterscheiden sich je nach Hersteller, und manche Noten gelten für eine ältere Modellversion. Zeige auf eine Note, um die getestete Version zu sehen, oder klicke, um die Quelle zu öffnen.",
+    note: "Das sind veröffentlichte Testergebnisse, nicht die Sterne über den Noten. Tests: Terminal-Bench 4.1 (Programmieraufgaben), GPQA Diamond (Wissenschaft auf hohem Niveau, hier für Mathe und Wissenschaft genutzt), LegalBench und Vals Finance Index (Vals AI), MedQA (Medizinprüfung; dieser Test wurde im April 2026 geschlossen, seine Noten gelten daher für ältere Versionen). Die Tests unterscheiden sich je nach Hersteller, und manche Noten gelten für eine ältere Modellversion. Zeige auf eine Note, um die getestete Version zu sehen, oder klicke, um die Quelle zu öffnen.",
   },
   pt: {
     title: "Notas por área",
@@ -146,7 +146,7 @@ const SCORE_LANG = {
     noScore: "Sem nota", notText: "Sem nota por área. Estes testes cobrem apenas modelos de texto.",
     tool: "As outras áreas dependem do modelo escolhido na ferramenta.",
     tested: "Testado: {model} · {bench}",
-    note: "São resultados publicados de testes, não estrelas de avaliações. Testes: Terminal-Bench 4.1 (tarefas de código), GPQA Diamond (ciência de nível avançado, usada aqui para matemática e ciência), LegalBench e Vals Finance Index (Vals AI), MedQA (exame médico; esse teste foi encerrado em abril de 2026, por isso suas notas são de versões antigas). Os testes variam por fabricante e algumas notas são de uma versão anterior do modelo. Passe o mouse sobre uma nota para ver qual versão foi testada, ou clique para abrir a fonte.",
+    note: "São resultados publicados de testes, não as estrelas mostradas acima das notas. Testes: Terminal-Bench 4.1 (tarefas de código), GPQA Diamond (ciência de nível avançado, usada aqui para matemática e ciência), LegalBench e Vals Finance Index (Vals AI), MedQA (exame médico; esse teste foi encerrado em abril de 2026, por isso suas notas são de versões antigas). Os testes variam por fabricante e algumas notas são de uma versão anterior do modelo. Passe o mouse sobre uma nota para ver qual versão foi testada, ou clique para abrir a fonte.",
   },
   zh: {
     title: "各领域得分",
@@ -154,7 +154,7 @@ const SCORE_LANG = {
     noScore: "暂无得分", notText: "不按领域评分。这些测试只覆盖文本模型。",
     tool: "其他领域取决于你在工具中选择的模型。",
     tested: "测试模型：{model} · {bench}",
-    note: "这些是公开的测试结果，不是评论星级。测试包括：Terminal-Bench 4.1（编程任务）、GPQA Diamond（研究生水平的科学题，这里用于数学与科学）、LegalBench 和 Vals Finance Index（Vals AI）、MedQA（医学考试；该测试已于 2026 年 4 月停止更新，因此其分数来自较旧的模型版本）。不同厂商的测试方法不同，部分分数来自旧版本模型。将鼠标停在分数上可查看测试的版本，点击可打开来源。",
+    note: "这些是公开的测试结果，不是分数上方的星级评分。测试包括：Terminal-Bench 4.1（编程任务）、GPQA Diamond（研究生水平的科学题，这里用于数学与科学）、LegalBench 和 Vals Finance Index（Vals AI）、MedQA（医学考试；该测试已于 2026 年 4 月停止更新，因此其分数来自较旧的模型版本）。不同厂商的测试方法不同，部分分数来自旧版本模型。将鼠标停在分数上可查看测试的版本，点击可打开来源。",
   },
 };
 
