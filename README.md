@@ -8,6 +8,7 @@ A simple website for discovering AI models. It lists popular models for chat, im
 - Search by name, maker, task, or tag
 - Category filters with model counts
 - Each card shows the maker logo, a short description, tags, and whether the model has open weights
+- A star rating on every card, from public review sites and app stores (G2, Google Play, App Store, Product Hunt), with the count of reviews
 - Domain scores on each card instead of one overall score: coding, math & science, legal, finance, and healthcare. Each score comes from a public test, links to its source, and names the model version that was tested. Missing scores show "No score" rather than a guess
 - A short "How to choose a model" guide
 - A monthly cost estimator: slide your input and output token use to compare API list prices
@@ -67,7 +68,7 @@ All models are in the `MODELS` list at the top of `public/app.js`. Each entry lo
 - `cat` can be `chat`, `image`, `video`, `code`, or `audio`.
 - `open` can be `open`, `partial`, or `closed`.
 - `icon` is a key in `ICONS` (defined in the `public/icons-*.js` files).
-- `rating` is kept from the earlier star-rating version and is no longer shown on cards.
+- `rating` is the star rating on the card: score out of 5, review count, and the review site.
 
 To add a language, copy `public/lang-es.js`, rename it, translate the strings, and add a script tag for it in `public/index.html`. The description and tags for each model go in that file too.
 
