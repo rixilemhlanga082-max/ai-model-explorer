@@ -24,7 +24,10 @@
     root.dataset.theme = theme;
     var btn = document.getElementById("theme-toggle");
     if (!btn) return;
-    var next = theme === "dark" ? "Switch to light theme" : "Switch to dark theme";
+    var T = window.tr;
+    var next = theme === "dark"
+      ? (T ? T("themeToLight") : "Switch to light theme")
+      : (T ? T("themeToDark") : "Switch to dark theme");
     btn.setAttribute("aria-label", next);
     btn.setAttribute("title", next);
     btn.setAttribute("aria-pressed", String(theme === "dark"));
@@ -40,6 +43,8 @@
     if (media.addEventListener) media.addEventListener("change", onChange);
     else if (media.addListener) media.addListener(onChange);
   }
+
+  window.ameThemeLabels = function () { apply(root.dataset.theme || preferred()); };
 
   document.addEventListener("DOMContentLoaded", function () {
     var btn = document.getElementById("theme-toggle");
