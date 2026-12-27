@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="AI Model Explorer logo">
+  <defs>
+    <linearGradient id="ame-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b2844"/>
+      <stop offset="1" stop-color="#040f1c"/>
+    </linearGradient>
+    <linearGradient id="ame-line" x1="8" y1="54" x2="56" y2="8" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2f7dff"/>
+      <stop offset=".42" stop-color="#2ad0ff"/>
+      <stop offset=".74" stop-color="#45e6c8"/>
+      <stop offset="1" stop-color="#7bf59a"/>
+    </linearGradient>
+    <radialGradient id="ame-hub" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#f2ffff"/>
+      <stop offset=".55" stop-color="#5fe8ff"/>
+      <stop offset="1" stop-color="#1fa8ff"/>
+    </radialGradient>
+    <filter id="ame-glow" x="-45%" y="-45%" width="190%" height="190%">
+      <feGaussianBlur stdDeviation="1.1" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="64" height="64" rx="14" fill="url(#ame-bg)"/>
+  <circle cx="32" cy="31" r="27" fill="#0f4d80" opacity=".28"/>
+
+  <g filter="url(#ame-glow)" fill="none" stroke="url(#ame-line)" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Outer ring, broken like a circuit -->
+    <path d="M44.6 49.7 A22.5 22.5 0 0 1 28.9 53.3" stroke-width="2.2"/>
+    <path d="M21.4 50.9 A22.5 22.5 0 0 1 12.1 20.4" stroke-width="2.2"/>
+    <path d="M18.1 13.3 A22.5 22.5 0 1 1 50.7 43.6" stroke-width="2.2"/>
+
+    <!-- Circuit traces -->
+    <g stroke-width="1.5">
+      <path d="M29.6 20.4 V16.8 L27 14.2"/>
+      <path d="M25.2 21.2 L22.2 17.2 H18.2"/>
+      <path d="M22.4 24.8 H17.2 L14.2 21.8"/>
+      <path d="M21.2 28.8 H15.4 L13.8 28.8"/>
+      <path d="M21.2 34.2 H15.8 L13.6 34.2"/>
+      <path d="M23.6 38 L19.6 42"/>
+      <path d="M27 40.6 V44.6 L25.2 46.4"/>
+      <path d="M32 41.4 V47.8"/>
+      <path d="M35.4 40.6 V45.4 L37.6 47.6"/>
+      <path d="M37.4 37.6 H42.6 L45.2 40.2"/>
+      <path d="M41.8 34 H48.2"/>
+      <path d="M42 30.2 H48.2"/>
+      <path d="M41.4 26.8 H46.6 L48.2 25.2"/>
+      <path d="M39.6 23.6 L43.4 23.6 L46.4 20.6"/>
+      <path d="M33.4 20.6 V13.8"/>
+      <path d="M37.2 21.4 L39.8 17 L41 15.8"/>
+    </g>
+
+    <!-- Lens and handle -->
+    <circle cx="32" cy="31" r="10.2" stroke-width="2.2"/>
+    <path d="M39.6 38.6 L50.4 50.4" stroke-width="4.2"/>
+    <path d="M41.4 40.4 L49 48.2" stroke="#d8fbff" stroke-width="1.1" opacity=".85"/>
+
+    <!-- Diagonal beam through the lens -->
+    <path d="M25.4 37.6 L38.4 24.6" stroke-width="1.8"/>
+    <circle cx="32" cy="31" r="5" stroke-width="1.5"/>
+  </g>
+
+  <!-- Nodes and sparks -->
+  <g fill="url(#ame-line)" filter="url(#ame-glow)">
+    <circle cx="26.8" cy="14" r="1.7"/>
+    <circle cx="18.2" cy="17.2" r="1.7"/>
+    <circle cx="14.2" cy="21.8" r="1.7"/>
+    <circle cx="13.6" cy="28.8" r="1.7"/>
+    <circle cx="13.6" cy="34.2" r="1.7"/>
+    <circle cx="18.8" cy="42.8" r="1.8"/>
+    <circle cx="25.2" cy="46.4" r="1.7"/>
+    <circle cx="32" cy="49.2" r="1.8"/>
+    <circle cx="37.8" cy="47.8" r="1.7"/>
+    <circle cx="45.8" cy="40.8" r="1.7"/>
+    <circle cx="49.8" cy="34" r="1.8"/>
+    <circle cx="50.4" cy="30.2" r="1.8"/>
+    <circle cx="49.2" cy="24.2" r="1.7"/>
+    <circle cx="47" cy="20" r="1.7"/>
+    <circle cx="33.4" cy="12.8" r="1.8"/>
+    <circle cx="32" cy="31" r="3.1" fill="url(#ame-hub)"/>
+    <circle cx="18" cy="45" r="2.4"/>
+    <circle cx="46" cy="17" r="2.2"/>
+    <circle cx="14.8" cy="10.6" r="1.1"/>
+    <circle cx="11.8" cy="15.6" r=".8"/>
+    <circle cx="52.8" cy="13.8" r=".9"/>
+    <circle cx="55" cy="19.4" r=".7"/>
+  </g>
+</svg>
