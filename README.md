@@ -16,12 +16,15 @@ A simple website for discovering AI models. It lists popular models for chat, im
 - Six languages: English, Spanish, French, German, Portuguese, and Chinese (Simplified). The choice is saved in the browser
 - Light and dark themes, with a switch in the header
 - Works on phones and computers
+- A site logo in the header and as the browser tab icon
 
 ## Files
 
 | Path | What it is |
 | --- | --- |
 | `public/index.html` | The page content |
+| `public/logo.svg` | The site logo: header mark and browser tab icon |
+| `public/favicon-32.png` | PNG copy of the logo, for browsers that do not show SVG icons |
 | `public/styles.css` | The visual design and both themes |
 | `public/app.js` | The model list, search, and filters |
 | `public/cost.js` | API list prices and the cost estimator |
