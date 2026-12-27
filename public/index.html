@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="cost.css">
   <link rel="stylesheet" href="lang.css">
   <link rel="stylesheet" href="playground.css">
+  <link rel="stylesheet" href="scores.css">
   <script src="theme.js"></script>
 </head>
 <body>
@@ -74,6 +75,7 @@
         </div>
 
         <div class="grid" id="grid"></div>
+        <p class="dom-note" id="dom-note">Point at a score to see the tested model version. Click it to open the source.</p>
 
         <div class="empty" id="empty" hidden>
           <h3 data-i18n="noModelsTitle">No models found</h3>
@@ -193,7 +195,7 @@
             <circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/>
             <path d="M10 9v5M10 6.2v.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
           </svg>
-          <span data-i18n="noteText">AI models change fast. Names, prices, features, and ratings can move. Ratings come from public review sites and app stores (G2, Google Play, App Store, Product Hunt). Always check the official site before you decide.</span>
+          <span id="note-text">AI models change fast. Names, prices, features, and scores can move. Domain scores come from public tests and benchmarks, with a source link on each card. Always check the official site before you decide.</span>
         </p>
       </div>
     </section>
@@ -215,6 +217,7 @@
   <script src="lang-de.js"></script>
   <script src="lang-pt.js"></script>
   <script src="lang-zh.js"></script>
+  <script src="scores.js"></script>
   <script src="app.js"></script>
   <script src="cost.js"></script>
   <script src="pg-lang.js"></script>
