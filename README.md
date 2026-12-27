@@ -9,6 +9,7 @@ A simple website for discovering AI models. It lists popular models for chat, im
 - Category filters with model counts
 - Each card shows the maker logo, a star rating with its review source, a short description, tags, and whether the model has open weights
 - A short "How to choose a model" guide
+- A monthly cost estimator: slide your input and output token use to compare API list prices
 - Light and dark themes, with a switch in the header
 - Works on phones and computers
 
@@ -19,6 +20,8 @@ A simple website for discovering AI models. It lists popular models for chat, im
 | `public/index.html` | The page content |
 | `public/styles.css` | The visual design and both themes |
 | `public/app.js` | The model list, search, and filters |
+| `public/cost.js` | API list prices and the cost estimator |
+| `public/cost.css` | Styles for the cost estimator section |
 | `public/icons-1.js`, `icons-2.js`, `icons-3.js` | Brand logo shapes for the models |
 | `public/theme.js` | Light / dark theme logic |
 | `src/worker.js` | A small Cloudflare Worker that serves the `public` folder |
