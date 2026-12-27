@@ -275,6 +275,19 @@ function matches(m, q) {
     .every((word) => hay.includes(word));
 }
 
+function ratingHTML(m) {
+  const r = m.rating;
+  if (!r) return "";
+  const pct = Math.max(0, Math.min(100, (r.score / 5) * 100));
+  const aria = tr("ratedAria", { score: r.score.toFixed(1), count: r.count, source: r.source });
+  return `
+    <p class="rating" title="${aria}">
+      <span class="stars" aria-hidden="true" style="--pct:${pct}%">★★★★★<span class="stars-on">★★★★★</span></span>
+      <strong>${r.score.toFixed(1)}</strong>
+      <span>${tr("reviews", { count: r.count })} · ${r.source}</span>
+    </p>`;
+}
+
 function cardHTML(m, i) {
   const tagBg = mix(m.color, "white", 0.86);
   const tagFg = mix(m.color, "black", 0.28);
@@ -291,6 +304,7 @@ function cardHTML(m, i) {
       </div>
       <span class="badge ${m.open}">${trOpen(m.open, OPEN_LABEL[m.open])}</span>
     </div>
+    ${ratingHTML(m)}
     ${domainsHTML(m)}
     <p class="desc">${trDesc(m.name, m.desc)}</p>
     <ul class="tags" aria-label="Tags">
